@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create and save your custom TierLists with images and text. Drag-and-drop interface, mobile-friendly, export as PNG.">
+  <title>TierList Maker</title>
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <!-- JS -->
+  <script type="module" src="main.js" defer></script>
+</head>
+<body>
+
+  <!-- Main Heading -->
+  <header>
+    <h1>TierList Maker</h1>
+  </header>
+
+  <!-- Top Right Menu -->
+<div class="top-menu">
+  <button id="templateBtn">Templates</button>
+  <button id="startTourBtn">Guide</button>
+</div>
+
+<!-- Templates Section -->
+<section id="templateSection" class="view-section">
+  <h2>Templates</h2>
+  <div id="templateList"></div>
+</section>
+
+  <!-- Tier Container -->
+  <main class="tiers container" data-placeholder="Use settings to add tiers."></main>
+
+  <!-- Element / Action Buttons -->
+  <section class="element-add-wrapper container">
+    <button id="addElementBtn" class="text-btn"><i class="bi bi-plus-square"></i> Add Element</button>
+    <button id="exportBtn" class="text-btn"><i class="bi bi-download"></i> Export Image</button>
+    <button id="saveBtn" class="text-btn"><i class="bi bi-save"></i> Save Tierlist</button>
+    <button id="loadBtn" class="text-btn"><i class="bi bi-folder2-open"></i> Load Tierlist</button>
+  </section>
+
+  <!-- Cards (outside tiers) -->
+  <section class="cards container"></section>
+
+  <!-- Settings Modal -->
+  <dialog class="settings-modal" aria-label="Tier or Element settings">
+    <section>
+      <!-- Colors -->
+      <div class="colors"></div>
+
+      <!-- Tier Label -->
+      <textarea class="tier-label" placeholder="Tier label"></textarea>
+
+      <!-- Tier Controls -->
+      <button id="delete">Delete Row</button>
+      <button id="clear">Clear Row</button>
+      <button id="prepend">Add Row Above</button>
+      <button id="append">Add Row Below</button>
+
+      <!-- Text Element Controls -->
+      <input class="text-element-input" placeholder="Text content" style="display:none;" />
+      <input type="file" id="elementImageInput" accept="image/*" style="display:none;" />
+      <button id="import-image-btn" style="display:none;">Import Image</button>
+      <button id="delete-text-element" style="display:none;">Delete Element</button>
+    </section>
+  </dialog>
+
+<div id="toast" class="toast"></div>
+
+<!-- ONBOARDING OVERLAY -->
+<div id="tourOverlay" class="tour-overlay hidden">
+  <div class="tour-highlight" id="tourHighlight"></div>
+
+  <div class="tour-tooltip" id="tourTooltip">
+    <p id="tourText"></p>
+
+    <div class="tour-buttons">
+      <button id="tourPrev">Back</button>
+      <button id="tourNext">Next</button>
+      <button id="tourSkip">Skip</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

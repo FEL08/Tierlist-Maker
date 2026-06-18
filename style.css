@@ -1,0 +1,493 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+* {
+  font-family: "Poppins", sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #27272a;
+  --tier-bg-color: #404040;
+  --tier-control-bg-color: #262626;
+  --border-color: #0a0a0a;
+  --card-size: clamp(55px, 12vw, 75px);
+}
+
+body {
+  background: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+h1 {
+  color: #fff;
+  text-align: center;
+  margin: 1rem 0;
+  user-select: none;
+}
+
+img {
+  width: var(--card-size);
+  aspect-ratio: 1;
+  object-fit: cover;
+  cursor: grab;
+  pointer-events: none;
+}
+
+img.dragging,
+.text-element.dragging {
+  opacity: 0.25;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  width: min(1200px, 95%);
+  margin: 0 auto;
+  border: 2px solid var(--border-color);
+}
+
+.tiers:empty::before {
+  content: attr(data-placeholder);
+  height: var(--card-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.875rem;
+  background: var(--tier-bg-color);
+}
+
+.tier {
+  background: var(--tier-bg-color);
+  display: flex;
+  gap: 2px;
+}
+
+.tier:not(:last-child) {
+  border-bottom: 2px solid var(--border-color);
+}
+
+.label {
+  flex-shrink: 0;
+  width: clamp(60px, 15vw, 100px);
+  min-height: var(--card-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color, lightcoral);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1rem;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.label span {
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+.items {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.controls {
+  width: 50px;
+  background: var(--tier-control-bg-color);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+.controls button {
+  font-size: 1rem;
+  background: transparent;
+  color: #fff;
+  opacity: 0.75;
+}
+
+.controls button:is(:active, :hover) {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .controls {
+    grid-template-columns: repeat(2, 1fr);
+    width: 64px;
+  }
+
+  .controls .settings {
+    grid-row: span 2;
+  }
+
+  .controls button {
+    font-size: 1.5rem;
+  }
+}
+
+.cards {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  min-height: calc(var(--card-size) * 2);
+  background: var(--tier-bg-color);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-bottom: 180px;
+  }
+  .cards {
+    align-items: center;
+    flex-wrap: nowrap;
+    position: fixed;
+    bottom: 0;
+    margin-top: 0;
+    min-height: calc(var(--card-size) * 2);
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-menu {
+    position: static;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+}
+
+.settings-modal[open] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 0.25rem;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.settings-modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.settings-modal section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 2rem;
+  width: max-content;
+}
+
+.colors,
+.tier-label {
+  grid-column: span 2;
+}
+
+.colors {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.colors input {
+  appearance: none;
+}
+
+.colors label {
+  width: 1rem;
+  height: 1rem;
+  background: var(--color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+}
+
+.colors label:has(input:checked)::before {
+  content: "\F26A";
+  font-family: "bootstrap-icons";
+  background: #fff;
+  color: var(--color);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.colors label:has(input:checked) {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--color), 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.tier-label {
+  border: 1px solid lightgray;
+  border-radius: 0.25rem;
+  outline-color: var(--border-color);
+  padding: 0.5rem;
+  resize: none;
+}
+
+.settings-modal button {
+  white-space: nowrap;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  color: #000;
+  font-size: 0.875rem;
+}
+
+.settings-modal button:is(:active, :hover) {
+  background: lightgray;
+}
+
+/* Text button */
+.text-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #555;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+  transition: 0.2s;
+}
+
+.text-btn:hover {
+  background: #777;
+}
+
+/* Text element card */
+.text-element {
+  width: var(--card-size);
+  height: var(--card-size);
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 4px;
+
+  padding: 6px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  overflow: hidden;
+
+  font-size: 20px;
+  line-height: 1.1;
+
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.text-element .text-content {
+  display: block;
+}
+
+
+
+
+/* Text Element Editor */
+.text-element-input {
+  border: 1px solid lightgray;
+  border-radius: 0.25rem;
+  outline-color: var(--border-color);
+  padding: 0.5rem;
+  resize: none;
+  width: 100%;
+  grid-column: span 2;
+}
+
+#delete-text-element {
+  white-space: nowrap;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  color: #000;
+  font-size: 0.875rem;
+  background: #ddd;
+}
+
+#delete-text-element:hover {
+  background: lightgray;
+}
+
+.text-limit-warning {
+  animation: blink-red 0.4s ease;
+}
+
+@keyframes blink-red {
+  0% { outline: 2px solid red; }
+  100% { outline: 0px solid transparent; }
+}
+
+.element-add-wrapper {
+  margin-top: 0.5rem;
+  background: var(--tier-bg-color);
+  padding: 0.5rem;
+  text-align: center;
+  border: 2px solid var(--border-color);
+}
+
+/* overlay text */
+.text-content {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  text-shadow: 0 0 4px rgba(0,0,0,.8);
+}
+
+/* Top right menu */
+.top-menu {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.top-menu button {
+  padding: 6px 10px;
+  background: #444;
+  color: white;
+  border-radius: 6px;
+}
+
+.top-menu button:hover {
+  background: #666;
+}
+
+/* Views */
+.view-section {
+  display: none;
+  position: fixed;
+  top: 60px;
+  right: 10px;
+  width: 300px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #1f1f1f;
+  color: white;
+  padding: 1rem;
+  border: 1px solid #000;
+  border-radius: 8px;
+  z-index: 999;
+}
+
+#templateList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Each template button */
+.template-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+/* Hover effect */
+.template-btn:hover {
+  background: #3a3a3a;
+  border-color: #555;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f1f1f;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+
+  z-index: 9999;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.tour-overlay.hidden {
+  display: none;
+}
+
+.tour-highlight {
+  position: fixed;
+  border: 2px solid #00ffcc;
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
+  transition: all 0.2s ease;
+}
+
+.tour-tooltip {
+  position: fixed;
+  background: #1f1f1f;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  max-width: 250px;
+}
+
+.tour-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tour-buttons button {
+  padding: 5px 8px;
+  background: #444;
+  color: white;
+  border-radius: 4px;
+}
+
+.hidden {
+  display: none !important;
+  pointer-events: none;
+}
